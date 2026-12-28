@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>MartijnsEX30 koppelen</title>
+<style>
+  body { font-family: -apple-system, Segoe UI, Roboto, sans-serif; background: #0b1118; color: #e8edf2; margin: 0; padding: 48px 24px; }
+  main { max-width: 560px; margin: 0 auto; }
+  h1 { font-size: 28px; margin: 0 0 12px; }
+  p { color: #a8b4c0; line-height: 1.5; }
+  code { display: block; background: #121a23; border: 1px solid #243140; border-radius: 12px; padding: 16px; font-size: 16px; word-break: break-all; color: #7ee2a8; margin: 16px 0; }
+  a.btn { display: inline-block; background: #2f7de1; color: #fff; text-decoration: none; padding: 12px 20px; border-radius: 10px; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>MartijnsEX30 koppelen</h1>
+  <div id="uit"><p>Geen code gevonden. Start het koppelen via het dashboard thuis.</p></div>
+</main>
+<script>
+  var q = new URLSearchParams(location.search), code = q.get("code"), fout = q.get("error");
+  var uit = document.getElementById("uit");
+  if (code) {
+    var thuis = "http://10.0.10.11:8765/volvo/code?code=" + encodeURIComponent(code);
+    uit.innerHTML = '<p>Inloggen bij Volvo is gelukt. Klik op de knop om de koppeling thuis af te ronden (werkt alleen in je eigen netwerk).</p>' +
+      '<p><a class="btn" href="' + thuis + '">Koppeling afronden</a></p>' +
+      '<p>Werkt de knop niet? Kopieer dan deze code naar het dashboard:</p><code></code>';
+    uit.querySelector("code").textContent = code;
+    history.replaceState(null, "", location.pathname);  // code niet in de geschiedenis laten staan
+  } else if (fout) {
+    uit.innerHTML = '<p>Volvo meldt een fout:</p><code></code>';
+    uit.querySelector("code").textContent = fout + " " + (q.get("error_description") || "");
+  }
+</script>
+</body>
+</html>
